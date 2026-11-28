@@ -163,7 +163,9 @@ def health():
     return "OK"
 
 if APP_URL:
-    tg("setWebhook", {"url": APP_URL + "/webhook"})
+    print("APP_URL:", APP_URL)
+    print("setWebhook:", tg("setWebhook", {"url": APP_URL + "/webhook"}))
+    print("Webhook info:", tg("getWebhookInfo", {}))
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
